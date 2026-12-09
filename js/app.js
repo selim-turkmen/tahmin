@@ -1,5 +1,5 @@
 /* Tahmin Oyunu — deney akışı (Xiang, Dorst & Gershman 2025, Deney 1b replikasyonu).
-   Giriş (kod) → açıklama → anlama kontrolü → 18 tur × (8 dönüş izle, 9.'yu tahmin et) → bitiş. */
+   Giriş (kod) → açıklama → anlama kontrolü → 18 tur × (8 dönüş izle → 9. için olasılık çubuğu → renk seçimi) → bitiş. */
 (function () {
   "use strict";
   var C = window.EXP_CONFIG, S = window.STRINGS, Store = window.Store, T = C.task;
@@ -37,6 +37,7 @@
     $$(".lang button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang)); });
     if (resumeCode) $("#resume-text").textContent = t("resumeText", { code: resumeCode });
     if (state && !$("#s-check").hidden) Check.render();
+    if (state && !$("#s-task").hidden) Task.relabel();
   }
 
   function show(id) {
@@ -262,12 +263,33 @@
   })();
   $("#task-go").addEventListener("click", function () { go("task"); });
 
-  /* ---------- Görev: 8 dönüş izle, 9.'yu tahmin et ---------- */
+  /* ---------- Görev: 8 dönüş izle → olasılık çubuğu → renk seçimi ---------- */
   var Task = (function () {
-    var rotor = $("#rotor"), ball = $("#ball"), hist = $("#hist"), status = $("#t-status");
-    var choices = $("#choices"), rot = 0, locked = true, run = 0;
+    var sec = $("#s-task"), rotor = $("#rotor"), ball = $("#ball"), hist = $("#hist"), status = $("#t-status");
+    var choices = $("#choices"), judge = $("#judge"), slider = $("#slider"), judgeGo = $("#judge-go"), judgeHint = $("#judge-hint");
+    var rot = 0, locked = true, run = 0;
+    var cur = null;   // bu turun çubuk yanıtı: { moved, pBlack, ms, timedOut }
     rotor.innerHTML = wheelSVG("rw");
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function pct(n) { return lang === "tr" ? "%" + n : n + "%"; }
+    function renderSlider() {
+      var v = parseInt(slider.value, 10);
+      $("#p-red").textContent = pct(100 - v);
+      $("#p-black").textContent = pct(v);
+      slider.style.setProperty("--v", v + "%");
+      slider.setAttribute("aria-valuetext", t("red") + " " + pct(100 - v) + ", " + t("black") + " " + pct(v));
+    }
+    function onSlide() {
+      if (!cur || cur.done) return;
+      cur.moved = true;
+      judgeGo.disabled = false;
+      judgeHint.textContent = t("judgeHint");
+      renderSlider();
+    }
+    slider.addEventListener("input", onSlide);
+    slider.addEventListener("change", onSlide);
+    slider.setAttribute("aria-label", t("judgeQ"));
 
     function renderHist(seq, shown, nextColor) {
       var html = "", n = T.drawsPerTrial;
@@ -285,9 +307,9 @@
         for (var i = 0; i < 36; i++) if (i % 2 === want) idx.push(i);
         var k = idx[Math.floor(rand01() * idx.length)];
         var a = k * 10 + 3 + rand01() * 4;                   // cebin ortasına yakın
-        var target = (360 - a) % 360, cur = ((rot % 360) + 360) % 360;
+        var target = (360 - a) % 360, curA = ((rot % 360) + 360) % 360;
         var ms = reduce ? 250 : T.spinMs;
-        rot += (reduce ? 0 : 720) + ((target - cur + 360) % 360);
+        rot += (reduce ? 0 : 720) + ((target - curA + 360) % 360);
         ball.classList.remove("show");
         rotor.style.transition = "transform " + ms + "ms cubic-bezier(.15,.55,.2,1)";
         rotor.style.transform = "rotate(" + rot.toFixed(2) + "deg)";
@@ -305,6 +327,9 @@
       if (i >= T.trials) return go("done");
       var my = ++run, seq = state.seqs[i];
       state.plays[i] = (state.plays[i] || 0) + 1; save();
+      cur = null;
+      sec.classList.remove("deciding");
+      judge.hidden = true; choices.hidden = true;
       setLocked(true);
       $$(".choice").forEach(function (b) { b.classList.remove("picked"); });
       $("#t-round").textContent = t("trial", { n: i + 1, total: T.trials });
@@ -322,16 +347,43 @@
         if (my !== run) return;
         $("#t-spin").textContent = "";
         ball.classList.remove("show");
-        status.textContent = t("prompt");
-        setLocked(false);
-        Timer.start(function () { answer(null, true); });
+        startJudge();
       }, function () {});
     }
 
+    /* 1. adım: olasılık çubuğu (0 = kesin kırmızı, 100 = kesin siyah) */
+    function startJudge() {
+      cur = { moved: false, pBlack: null, ms: null, timedOut: false, done: false };
+      slider.value = 50; slider.disabled = false;
+      judgeGo.disabled = true; judgeGo.hidden = false;
+      judgeHint.textContent = t("judgeMove");
+      renderSlider();
+      sec.classList.add("deciding");
+      status.textContent = t("judgeQ");
+      judge.hidden = false; choices.hidden = true;
+      Timer.start(function () { judgeDone(true); });
+    }
+    function judgeDone(timedOut) {
+      if (!cur || cur.done) return;
+      if (!timedOut && !cur.moved) return;
+      cur.done = true;
+      cur.ms = Timer.stop();
+      cur.timedOut = !!timedOut;
+      cur.pBlack = cur.moved ? parseInt(slider.value, 10) : null;   // süre dolarsa ve çubuk hiç oynatılmadıysa boş
+      slider.disabled = true; judgeGo.hidden = true;
+      judgeHint.textContent = cur.moved ? "" : t("timeout");
+      // 2. adım: renk seçimi
+      status.textContent = t("prompt");
+      choices.hidden = false;
+      setLocked(false);
+      Timer.start(function () { answer(null, true); });
+    }
+    judgeGo.addEventListener("click", function () { judgeDone(false); });
+
     function answer(choice, timedOut) {
-      if (locked) return;
+      if (locked || !cur || !cur.done) return;
       setLocked(true);
-      var ms = Timer.stop(), i = state.trial, seq = state.seqs[i], st = terminal(seq);
+      var ms = Timer.stop(), i = state.trial, seq = state.seqs[i], st = terminal(seq), pb = cur.pBlack;
       Store.enqueue("trials", {
         code: state.code,
         trial: i + 1,
@@ -339,6 +391,10 @@
         n_red: seq.split("R").length - 1,
         last_color: st.color,
         streak_len: st.len,
+        p_black: pb,
+        p_repeat: pb == null ? null : (st.color === "black" ? pb : 100 - pb),
+        slider_ms: cur.ms,
+        slider_timed_out: cur.timedOut,
         prediction: choice,
         repeat: choice ? choice === st.color : null,
         timed_out: !!timedOut,
@@ -368,7 +424,10 @@
       b.addEventListener("click", function () { answer(b.getAttribute("data-c"), false); });
     });
 
-    return { enter: function () { show("s-task"); trial(); } };
+    return {
+      enter: function () { show("s-task"); trial(); },
+      relabel: function () { if (cur) { renderSlider(); if (!cur.done) status.textContent = t("judgeQ"); } slider.setAttribute("aria-label", t("judgeQ")); }
+    };
   })();
 
   /* ---------- Bitiş ---------- */

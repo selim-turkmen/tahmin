@@ -30,6 +30,10 @@ create table if not exists public.trials (
   n_red        int,
   last_color   text check (last_color in ('red', 'black')),
   streak_len   int  check (streak_len between 1 and 8),
+  p_black      int  check (p_black between 0 and 100),          -- çubuk: 9.'da siyah olasılığı (%), kırmızı = 100 - p_black
+  p_repeat     int  check (p_repeat between 0 and 100),         -- çubuktan: son rengin tekrar olasılığı (%)
+  slider_ms    int,
+  slider_timed_out boolean not null default false,
   prediction   text check (prediction in ('red', 'black')),     -- null = süre doldu
   repeat       boolean,                                          -- tahmin = son renk mi?
   timed_out    boolean not null default false,

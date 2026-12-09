@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f4031">
 <meta name="robots" content="noindex">
 <title>OPIM 410 – Gambler’s Fallacy Research</title>
-<meta name="claude:search" content="Research summary page for a course replication study of the gambler's fallacy: reference paper, aim, method, hypotheses, analysis plan and differences from the original experiment. Styled like a casino table with green baize and brass, matching the study's roulette game.">
+<meta name="claude:search" content="Research summary page for a course replication study of the gambler's fallacy, with a probability slider and a colour choice on each round: reference paper, aim, method, hypotheses, analysis plan and differences from the original experiment. Styled like a casino table with green baize and brass, matching the study's roulette game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap">
@@ -59,10 +59,10 @@ th { color: var(--ivory); font-weight: 600; }
   <ul>
     <li><strong>Hedef örneklem:</strong> 150 öğrenci, iki grupta: istatistik dersi <strong>almamış</strong> (kod 1XX) ve <strong>almış</strong> (kod 3XX). Grup, katılımcı kodunun ilk hanesinden belirlenir.</li>
     <li>Katılımcılar, %50 kırmızı ve %50 siyah sonuç veren bir rulet çarkının (18 kırmızı, 18 siyah bölme; yeşil yok) <strong>8 bağımsız dönüşünü</strong> art arda izler.</li>
-    <li>Ardından <strong>9. dönüşün rengini</strong> tahmin eder. Doğru/yanlış geri bildirimi verilmez.</li>
+    <li>Ardından iki yanıt verir: önce bir <strong>çubuğu kaydırarak 9. dönüşte kırmızı ve siyahın olasılığını</strong> gösterir (sola kaydırdıkça kırmızı, sağa kaydırdıkça siyah daha olası; iki uçta yüzdeler yazar), sonra <strong>9. dönüşün rengini seçer</strong>. Doğru/yanlış geri bildirimi verilmez.</li>
     <li>Her katılımcı <strong>18 farklı rastgele dizi</strong> için tahminde bulunur. Diziler her katılımcı ve her tur için ayrı ayrı, her dönüş bağımsız ve P(kırmızı) = 0,5 olacak şekilde üretilir.</li>
     <li>Başlamadan önce kuralların anlaşıldığını ölçen 3 soruluk bir kontrol vardır; yanlış cevapta açıklama tekrar gösterilir.</li>
-    <li>Her katılımcı için <strong>son rengin tekrarını tahmin etme oranı</strong>, P(tekrar), hesaplanır.</li>
+    <li>Her katılımcı için <strong>son rengin tekrarını seçme oranı</strong>, P(tekrar), hesaplanır. Çubuktan da son rengin tekrar olasılığı için verilen ortalama yüzde hesaplanır.</li>
   </ul>
   <div class="strip" aria-label="Örnek tur: 8 sonuç ve tahmin edilecek 9. sonuç"><i class="B"></i><i class="R"></i><i class="R"></i><i class="B"></i><i class="R"></i><i class="B"></i><i class="B"></i><i class="B"></i><i class="q">?</i></div>
   <p class="cap">Örnek tur: son renk siyah ve 3 kez üst üste gelmiş. “Siyah” tahmini tekrar, “Kırmızı” tahmini seriye karşı oynamadır.</p>
@@ -72,10 +72,11 @@ th { color: var(--ivory); font-weight: 600; }
     <div><b>H₀</b><span>P(tekrar) = 0,50</span></div>
     <div><b>H₁</b><span>P(tekrar) ≠ 0,50</span></div>
   </div>
-  <p>Tekrar tahminlerinin anlamlı şekilde %50’nin altında olması Gambler’s Fallacy ile uyumlu davranışa işaret eder.</p>
+  <p>Tekrar tahminlerinin anlamlı şekilde %50’nin altında olması Gambler’s Fallacy ile uyumlu davranışa işaret eder. Ana hipotez renk seçimi (Deney 1b ölçüsü) üzerinden sınanır.</p>
+  <p><strong>İkincil soru:</strong> Çubukla verilen tekrar olasılığı da %50’den farklı mı (Deney 1a ölçüsü)? Orijinal çalışma bu iki ölçüyü ayrı katılımcı gruplarında kullanmış; yanılgıyı yalnızca renk seçiminde bulmuştu. Burada her ikisi aynı kişiden alındığı için, yanılgının olasılık yargısında mı yoksa yalnızca seçim anında mı ortaya çıktığı doğrudan karşılaştırılabilir.</p>
 
   <h2>Analiz</h2>
-  <p>Katılımcı başına P(tekrar) değerleri 0,50’ye karşı <strong>tek örneklem t-testi</strong> ve <strong>Wilcoxon işaretli sıra testi</strong> ile sınanır (iki yönlü, α = 0,05). Orijinal çalışmada veriler normal dağılmadığı için (Lilliefors testi) ana test Wilcoxon’dur; bu çalışmada da normallik önce kontrol edilir ve her iki sonuç raporlanır. Ek olarak, P(tekrar)’ın son serinin uzunluğuna (1–8) göre nasıl değiştiği incelenir.</p>
+  <p>Katılımcı başına P(tekrar) değerleri 0,50’ye karşı <strong>tek örneklem t-testi</strong> ve <strong>Wilcoxon işaretli sıra testi</strong> ile sınanır (iki yönlü, α = 0,05). Orijinal çalışmada veriler normal dağılmadığı için (Lilliefors testi) ana test Wilcoxon’dur; bu çalışmada da normallik önce kontrol edilir ve her iki sonuç raporlanır. Aynı testler çubuktan elde edilen tekrar olasılıklarına da uygulanır ve çubuk ile renk seçiminin tutarlılığına (çubuğun gösterdiği tarafla seçilen rengin uyuşma oranı) bakılır. Ek olarak, her iki ölçünün son serinin uzunluğuna (1–8) göre nasıl değiştiği incelenir.</p>
   <p><strong>Keşifsel analiz:</strong> Aynı testler iki grupta ayrı ayrı tekrarlanır. Gruplar Mann-Whitney U ve Welch t-testiyle karşılaştırılarak istatistik eğitiminin yanılgıyı azaltıp azaltmadığına bakılır. Grup başına yaklaşık 75 kişiyle bu karşılaştırma yalnızca orta büyüklükte farkları yakalayabilir; bu yüzden ana hipotezden ayrı, keşifsel olarak raporlanır.</p>
 
   <h2>Orijinal araştırmanın sonucu</h2>
@@ -91,11 +92,12 @@ th { color: var(--ivory); font-weight: 600; }
       <tr><td data-l="Konu"><strong>Görsel</strong></td><td data-l="Orijinal">Tombala kafesi, 50 kırmızı + 50 mavi top</td><td data-l="Bu çalışma">Rulet çarkı, 18 kırmızı + 18 siyah bölme</td></tr>
       <tr><td data-l="Konu"><strong>Katılımcılar</strong></td><td data-l="Orijinal">150 Amazon MTurk çalışanı, ücretli</td><td data-l="Bu çalışma">Sabancı Üniversitesi öğrencileri, gönüllü</td></tr>
       <tr><td data-l="Konu"><strong>Ortam</strong></td><td data-l="Orijinal">Çevrim içi, bireysel</td><td data-l="Bu çalışma">Sınıfta, kendi telefonlarında</td></tr>
+      <tr><td data-l="Konu"><strong>Yanıt</strong></td><td data-l="Orijinal">Yalnızca renk seçimi (olasılık tahmini ayrı bir grupta, Deney 1a)</td><td data-l="Bu çalışma">Her turda önce olasılık çubuğu, sonra renk seçimi</td></tr>
       <tr><td data-l="Konu"><strong>Ek değişken</strong></td><td data-l="Orijinal">Yok</td><td data-l="Bu çalışma">İstatistik eğitimi (almamış 1XX / almış 3XX)</td></tr>
       <tr><td data-l="Konu"><strong>Aynı kalanlar</strong></td><td data-l="Her ikisinde" colspan="2">8 bağımsız sonuç, 9.’nun tahmini, 18 tur, P = 0,5, anlama kontrolü, geri bildirim yok, katılımcı çıkarılmaz, P(tekrar) ölçüsü</td></tr>
     </tbody>
   </table>
-  <p>Rulet bağlamı kumarbaz yanılgısının klasik örneği olduğundan etkiyi orijinale göre büyütebilir; bulgular yorumlanırken bu fark göz önünde tutulacaktır.</p>
+  <p>Rulet bağlamı kumarbaz yanılgısının klasik örneği olduğundan etkiyi orijinale göre büyütebilir. Ayrıca renk seçimi her turda olasılık çubuğundan hemen sonra geldiği için, katılımcılar seçimlerini çubukla tutarlı kılmaya çalışabilir; bu, renk seçimindeki etkiyi orijinal Deney 1b’ye göre değiştirebilir. Bulgular yorumlanırken bu iki fark göz önünde tutulacaktır.</p>
 
   <p class="foot">Deney sayfası: <a href="index.html">Tahmin Oyunu</a> · Veri: Supabase (yalnızca kayıt ekleme izni) · Analiz: <code>analysis/analysis.py</code></p>
 </main>

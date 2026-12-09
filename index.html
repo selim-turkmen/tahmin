@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f4031">
 <meta name="robots" content="noindex">
 <title>Tahmin Oyunu</title>
-<meta name="claude:search" content="A short phone-friendly roulette prediction game used as a classroom decision-making study. A participant enters a code, watches a red-and-black roulette wheel spin eight times, then predicts the colour of the ninth spin, over 18 rounds. Styled like a casino table with green baize, brass fittings and a classic red and black wheel.">
+<meta name="claude:search" content="A short phone-friendly roulette prediction game used as a classroom decision-making study. A participant enters a code, watches a red-and-black roulette wheel spin eight times, then drags a slider to give the probability of red or black on the ninth spin and picks a colour, over 18 rounds. Styled like a casino table with green baize, brass fittings and a classic red and black wheel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap">
@@ -96,7 +96,16 @@
       </svg>
     </div>
     <p id="t-status" class="status" aria-live="polite"></p>
-    <div id="choices" class="choices locked">
+    <div id="judge" class="judge" hidden>
+      <div class="ends" aria-hidden="true">
+        <div class="end red"><span data-i="red"></span><b id="p-red">%50</b></div>
+        <div class="end black"><span data-i="black"></span><b id="p-black">%50</b></div>
+      </div>
+      <input id="slider" class="slider" type="range" min="0" max="100" step="1" value="50">
+      <p id="judge-hint" class="hint center" data-i="judgeHint"></p>
+      <button id="judge-go" type="button" class="btn primary" data-i="judgeGo" disabled></button>
+    </div>
+    <div id="choices" class="choices locked" hidden>
       <button type="button" class="choice red" data-c="red" data-i="red" disabled></button>
       <button type="button" class="choice black" data-c="black" data-i="black" disabled></button>
     </div>

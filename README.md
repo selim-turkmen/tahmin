@@ -2,7 +2,7 @@
 
 Xiang, Dorst & Gershman (2025), *On the Robustness and Provenance of the Gambler's Fallacy*, Deney 1b'nin Sabancı Üniversitesi öğrencileriyle replikasyonu.
 
-- `index.html`: katılımcı sayfası (kod → açıklama → anlama kontrolü → 18 tur × 8 rulet dönüşü → 9. dönüşü tahmin)
+- `index.html`: katılımcı sayfası (kod → açıklama → anlama kontrolü → 18 tur × 8 rulet dönüşü → 9. dönüş için olasılık çubuğu → renk seçimi)
 - `hakkinda.html`: araştırma özeti (amaç, yöntem, hipotezler, analiz)
 - `js/config.js`: tüm deney ayarları (tur sayısı, dönüş hızı, süre sınırı, Supabase bağlantısı)
 - `supabase/schema.sql`: veritabanı şeması ve erişim kuralları (site yalnızca kayıt ekleyebilir)

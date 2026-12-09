@@ -12,6 +12,10 @@ Kullanım:
 H0: P(tekrar) = 0.50    H1: P(tekrar) ≠ 0.50 (iki yönlü)
 P(tekrar) < 0.50 → Gambler's Fallacy ile uyumlu davranış.
 
+Çubuk (olasılık tahmini, orijinaldeki Deney 1a ölçüsü): her turda önce 0–100 arası
+P(siyah) verilir; p_repeat = son rengin tekrar olasılığı (%). Katılımcı ortalaması
+%50'ye karşı test edilir ve çubuk ile renk seçiminin tutarlılığına bakılır.
+
 Gruplar (koddan): 1XX = istatistik dersi almamış, 3XX = almış.
 Ana test tüm örneklemde yapılır; gruplar ayrıca test edilir ve birbiriyle
 karşılaştırılır (Mann-Whitney U + Welch t-testi, keşifsel analiz).
@@ -46,9 +50,11 @@ def simulate(n=150, seed=1):
             seq = "".join(rng.choice(list("RB"), 8))
             last = seq[-1]
             L = len(seq) - len(seq.rstrip(last))
-            rep = rng.random() < bias
+            judg = int(np.clip(rng.normal(48, 12), 0, 100))         # çubuk: P(tekrar) %
+            rep = rng.random() < (bias if judg == 50 else (0.85 if judg > 50 else 0.15) * 0.5 + bias * 0.5)
             rows.append({"code": code, "trial": k + 1, "sequence": seq, "streak_len": L,
-                         "last_color": "red" if last == "R" else "black", "repeat": rep})
+                         "last_color": "red" if last == "R" else "black", "repeat": rep,
+                         "p_repeat": judg})
     return pd.DataFrame(parts), pd.DataFrame(rows)
 
 
@@ -66,6 +72,7 @@ def main():
     t = t[t["code"].isin(done)].copy()
     # Seri uzunluğunu diziden yeniden hesapla (istemciye güvenme)
     t["streak_len"] = t["sequence"].map(terminal_streak)
+    tall = t.copy()
     t = t[t["repeat"].notna()]
     t["repeat"] = t["repeat"].astype(str).str.lower().isin(["true", "1", "t"]).astype(int)
 
@@ -75,7 +82,8 @@ def main():
         print("Analiz için en az 2 tamamlanmış katılımcı gerekli.")
         return
 
-    print(f"{'(SAHTE VERİ) ' if demo else ''}{len(t)} tahmin")
+    print(f"{'(SAHTE VERİ) ' if demo else ''}{len(t)} renk seçimi")
+    print("############ RENK SEÇİMİ (nokta tahmini, Deney 1b) ############\n")
     one_sample(per.values, f"TÜM ÖRNEKLEM (N = {n})", original=True)
 
     grp = per.index.str[0].map(GROUPS)
@@ -99,9 +107,43 @@ def main():
         print(f"  Welch t = {wt.statistic:.2f}, p {fmt_p(wt.pvalue)}, Cohen's d = {(a.mean() - b.mean()) / sp:.2f}")
         print()
 
+    # ---------------- Çubuk: olasılık tahmini (Deney 1a ölçüsü) ----------------
+    if "p_repeat" in tall.columns and tall["p_repeat"].notna().any():
+        sj = tall[tall["p_repeat"].notna()].copy()
+        sj["p_repeat"] = sj["p_repeat"].astype(float)
+        perj = sj.groupby("code")["p_repeat"].mean() / 100       # 0–1 ölçeğine
+        print("############ ÇUBUK (olasılık tahmini, Deney 1a ölçüsü) ############")
+        print("P(tekrar) burada katılımcının çubukla verdiği tekrar olasılığının ortalaması.\n")
+        if len(perj) >= 2:
+            one_sample(perj.values, f"TÜM ÖRNEKLEM (N = {len(perj)})")
+            print("  Orijinal (Deney 1a, ayrı 150 kişi): medyan %50'den farksız, Z = −1.03, p = .304\n")
+            gj = perj.index.str[0]
+            for dg, g in GROUPS.items():
+                xg = perj[gj == dg].values
+                if len(xg) >= 2:
+                    one_sample(xg, f"{g} (N = {len(xg)})")
+            # Tutarlılık: çubuk %50'den farklıyken seçilen renk çubuğun tarafıyla aynı mı?
+            both = sj[sj["repeat"].notna() & (sj["p_repeat"] != 50)].copy()
+            if len(both):
+                both["rep"] = both["repeat"].astype(str).str.lower().isin(["true", "1", "t"])
+                both["agree"] = (both["p_repeat"] > 50) == both["rep"]
+                print("=== Çubuk ile renk seçimi tutarlılığı ===")
+                print(f"  Çubuk %50'den farklıyken seçimin çubuğun tarafına uyduğu turlar: {both['agree'].mean():.1%} "
+                      f"({len(both)} tur)")
+                at50 = sj[(sj["p_repeat"] == 50) & sj["repeat"].notna()]
+                if len(at50):
+                    r50 = at50["repeat"].astype(str).str.lower().isin(["true", "1", "t"]).mean()
+                    print(f"  Çubuk tam %50'deyken tekrar seçme oranı: {r50:.1%} ({len(at50)} tur)")
+                print()
+            sj["streak_len"] = sj["sequence"].map(terminal_streak)
+            byj = sj.groupby("streak_len")["p_repeat"].agg(["count", "mean"]).rename(columns={"count": "n_tur", "mean": "ort_cubuk_p_tekrar"})
+            print("Seri uzunluğuna göre çubukla verilen P(tekrar) (%):")
+            print(byj.round(1).to_string()); print()
+            perj.rename("p_repeat_slider").to_csv("per_participant_slider.csv", header=True)
+
     # Seri uzunluğuna göre (orijinal Şekil 5b)
     by = t.groupby("streak_len")["repeat"].agg(["count", "mean"]).rename(columns={"count": "n_tahmin", "mean": "p_tekrar"})
-    print("Son serinin uzunluğuna göre P(tekrar):")
+    print("Son serinin uzunluğuna göre renk seçiminde P(tekrar):")
     print(by.round(3).to_string())
 
     per.to_csv("per_participant.csv", header=True)
