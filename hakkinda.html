@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f4031">
+<meta name="robots" content="noindex">
+<title>OPIM 410 – Gambler’s Fallacy Research</title>
+<meta name="claude:search" content="Research summary page for a course replication study of the gambler's fallacy: reference paper, aim, method, hypotheses, analysis plan and differences from the original experiment. Styled like a casino table with green baize and brass, matching the study's roulette game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.doc { max-width: 720px; }
+.doc h1 { font-size: clamp(34px, 7vw, 48px); margin-top: 18px; }
+.doc h2 { font-size: clamp(26px, 5vw, 32px); margin: 34px 0 10px; color: var(--brass); }
+.doc p, .doc li { color: var(--ivory-2); max-width: 66ch; }
+.doc ul { padding-left: 1.2em; margin: 0 0 12px; }
+.doc li { margin: 4px 0; }
+.doc strong { color: var(--ivory); font-weight: 600; }
+.ref { font-size: 15px; border-left: 2px solid var(--brass); padding-left: 12px; }
+.hyp { display: grid; gap: 8px; margin: 10px 0 14px; }
+.hyp div { display: flex; gap: 14px; align-items: baseline; padding: 12px 14px; background: var(--panel); border: 1px solid rgba(207,172,98,.38); border-radius: 12px; }
+.hyp b { font: 700 24px/1 var(--serif); color: var(--brass); min-width: 2.2em; }
+.hyp span { font: 600 20px/1.2 var(--serif); color: var(--ivory); }
+.strip { display: grid; grid-template-columns: repeat(8, minmax(0,1fr)) minmax(0,1.25fr); gap: 6px; max-width: 420px; margin: 14px 0; }
+.strip i { aspect-ratio: 1; border-radius: 50%; border: 1.5px solid var(--ivory-3); }
+.strip i.R { background: var(--red); border-color: #e2667a; }
+.strip i.B { background: var(--black); border-color: rgba(243,236,219,.55); }
+.strip i.q { margin-left: 6px; display: flex; align-items: center; justify-content: center; border-color: var(--brass); font: 700 22px/1 var(--serif); color: var(--brass); }
+.cap { font-size: 13px; color: var(--ivory-2); margin-top: -6px; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 8px 0 14px; }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid rgba(207,172,98,.25); vertical-align: top; color: var(--ivory-2); }
+th { color: var(--ivory); font-weight: 600; }
+.foot { margin-top: 40px; font-size: 13px; color: var(--ivory-2); }
+.foot a { color: var(--brass); }
+@media (max-width: 600px) {
+  table, thead, tbody, tr, th, td { display: block; }
+  thead { display: none; }
+  tr { padding: 10px 0; border-bottom: 1px solid rgba(207,172,98,.25); }
+  td { border: 0; padding: 2px 0; }
+  td::before { content: attr(data-l); display: block; font-size: 12px; color: var(--brass); }
+  td:first-child::before { content: none; }
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="topline"><span class="brand">OPIM 410 · Karar Verme ve Belirsizlik</span></div></header>
+
+<main class="wrap doc">
+  <h1>Gambler’s Fallacy Research</h1>
+  <p class="ref"><strong>Referans:</strong> Xiang, Y., Dorst, K., &amp; Gershman, S. J. (2025). On the robustness and provenance of the gambler’s fallacy. <em>Psychological Science, 36</em>(6), 451–464. Deney 1b.</p>
+
+  <h2>Amaç</h2>
+  <p>Orijinal deneyi Sabancı Üniversitesi öğrencileri üzerinde tekrarlayarak Gambler’s Fallacy’nin (kumarbaz yanılgısı) bu popülasyonda da görülüp görülmediğini test etmek.</p>
+
+  <h2>Metodoloji</h2>
+  <ul>
+    <li><strong>Hedef örneklem:</strong> 150 öğrenci.</li>
+    <li>Katılımcılar, %50 kırmızı ve %50 siyah sonuç veren bir rulet çarkının (18 kırmızı, 18 siyah bölme; yeşil yok) <strong>8 bağımsız dönüşünü</strong> art arda izler.</li>
+    <li>Ardından <strong>9. dönüşün rengini</strong> tahmin eder. Doğru/yanlış geri bildirimi verilmez.</li>
+    <li>Her katılımcı <strong>18 farklı rastgele dizi</strong> için tahminde bulunur. Diziler her katılımcı ve her tur için ayrı ayrı, her dönüş bağımsız ve P(kırmızı) = 0,5 olacak şekilde üretilir.</li>
+    <li>Başlamadan önce kuralların anlaşıldığını ölçen 3 soruluk bir kontrol vardır; yanlış cevapta açıklama tekrar gösterilir.</li>
+    <li>Her katılımcı için <strong>son rengin tekrarını tahmin etme oranı</strong>, P(tekrar), hesaplanır.</li>
+  </ul>
+  <div class="strip" aria-label="Örnek tur: 8 sonuç ve tahmin edilecek 9. sonuç"><i class="B"></i><i class="R"></i><i class="R"></i><i class="B"></i><i class="R"></i><i class="B"></i><i class="B"></i><i class="B"></i><i class="q">?</i></div>
+  <p class="cap">Örnek tur: son renk siyah ve 3 kez üst üste gelmiş. “Siyah” tahmini tekrar, “Kırmızı” tahmini seriye karşı oynamadır.</p>
+
+  <h2>Hipotezler</h2>
+  <div class="hyp">
+    <div><b>H₀</b><span>P(tekrar) = 0,50</span></div>
+    <div><b>H₁</b><span>P(tekrar) ≠ 0,50</span></div>
+  </div>
+  <p>Tekrar tahminlerinin anlamlı şekilde %50’nin altında olması Gambler’s Fallacy ile uyumlu davranışa işaret eder.</p>
+
+  <h2>Analiz</h2>
+  <p>Katılımcı başına P(tekrar) değerleri 0,50’ye karşı <strong>tek örneklem t-testi</strong> ve <strong>Wilcoxon işaretli sıra testi</strong> ile sınanır (iki yönlü, α = 0,05). Orijinal çalışmada veriler normal dağılmadığı için (Lilliefors testi) ana test Wilcoxon’dur; bu çalışmada da normallik önce kontrol edilir ve her iki sonuç raporlanır. Ek olarak, P(tekrar)’ın son serinin uzunluğuna (1–8) göre nasıl değiştiği incelenir.</p>
+
+  <h2>Orijinal araştırmanın sonucu</h2>
+  <p>Deney 1b’de (N = 150) katılımcılar seriyi tekrar etmek yerine anlamlı şekilde tersini tahmin etmiştir; bu, Gambler’s Fallacy ile uyumludur (Wilcoxon Z = −5,56, p &lt; 0,001, r = 0,45). Aynı makalede, olasılık yüzdesi istenen Deney 1a’da yanılgı gözlenmemiştir; etki, renk seçtiren nokta tahminlerinde ortaya çıkmaktadır.</p>
+
+  <h2>Avantajı</h2>
+  <p>Yeni bir metodoloji geliştirmiyoruz. Yayımlanmış, önceden kayıtlı (preregistered) bir araştırmayı farklı bir popülasyonda tekrarlıyoruz.</p>
+
+  <h2>Orijinalden farklar</h2>
+  <table>
+    <thead><tr><th></th><th>Orijinal (Deney 1b)</th><th>Bu çalışma</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Konu"><strong>Görsel</strong></td><td data-l="Orijinal">Tombala kafesi, 50 kırmızı + 50 mavi top</td><td data-l="Bu çalışma">Rulet çarkı, 18 kırmızı + 18 siyah bölme</td></tr>
+      <tr><td data-l="Konu"><strong>Katılımcılar</strong></td><td data-l="Orijinal">150 Amazon MTurk çalışanı, ücretli</td><td data-l="Bu çalışma">Sabancı Üniversitesi öğrencileri, gönüllü</td></tr>
+      <tr><td data-l="Konu"><strong>Ortam</strong></td><td data-l="Orijinal">Çevrim içi, bireysel</td><td data-l="Bu çalışma">Sınıfta, kendi telefonlarında</td></tr>
+      <tr><td data-l="Konu"><strong>Aynı kalanlar</strong></td><td data-l="Her ikisinde" colspan="2">8 bağımsız sonuç, 9.’nun tahmini, 18 tur, P = 0,5, anlama kontrolü, geri bildirim yok, katılımcı çıkarılmaz, P(tekrar) ölçüsü</td></tr>
+    </tbody>
+  </table>
+  <p>Rulet bağlamı kumarbaz yanılgısının klasik örneği olduğundan etkiyi orijinale göre büyütebilir; bulgular yorumlanırken bu fark göz önünde tutulacaktır.</p>
+
+  <p class="foot">Deney sayfası: <a href="index.html">Tahmin Oyunu</a> · Veri: Supabase (yalnızca kayıt ekleme izni) · Analiz: <code>analysis/analysis.py</code></p>
+</main>
+</body>
+</html>

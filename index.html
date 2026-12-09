@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f4031">
+<meta name="robots" content="noindex">
+<title>Tahmin Oyunu</title>
+<meta name="claude:search" content="A short phone-friendly roulette prediction game used as a classroom decision-making study. A participant enters a code, watches a red-and-black roulette wheel spin eight times, then predicts the colour of the ninth spin, over 18 rounds. Styled like a casino table with green baize, brass fittings and a classic red and black wheel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="flood" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="topline">
+    <span class="brand" data-i="appTitle">Tahmin Oyunu</span>
+    <span id="code-chip" class="chip-code" hidden></span>
+  </div>
+  <p id="demo-badge" class="demo" data-i="demoBadge" hidden></p>
+  <div id="timer" class="timer" role="timer" aria-hidden="true">
+    <div class="track"><div id="timer-fill" class="fill"></div></div>
+    <span class="secs"><b id="timer-num">15</b> <span data-i="sec">sn</span></span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- Giriş -->
+  <section id="s-welcome" class="screen">
+    <div class="lang" role="group" aria-label="Dil / Language">
+      <button type="button" data-lang="tr">TR</button>
+      <button type="button" data-lang="en">EN</button>
+    </div>
+    <div id="emblem" class="emblem" aria-hidden="true"></div>
+    <h1 data-i="welcomeTitle">Tahmin Oyunu</h1>
+    <div class="prose" data-ip="welcomeBody"></div>
+
+    <div id="resume" class="card" hidden>
+      <p id="resume-text"></p>
+      <button id="resume-go" type="button" class="btn primary" data-i="resumeGo"></button>
+      <button id="resume-new" type="button" class="link" data-i="resumeNew"></button>
+    </div>
+
+    <form id="code-form" class="card" novalidate>
+      <label for="code" data-i="codeLabel"></label>
+      <input id="code" class="code-input" inputmode="numeric" pattern="[0-9]*" maxlength="3"
+             autocomplete="off" autocorrect="off" spellcheck="false" placeholder="•••">
+      <p class="hint" data-i="codeHint"></p>
+      <p id="code-err" class="err" role="alert"></p>
+      <button id="start" type="submit" class="btn primary" data-i="start"></button>
+    </form>
+  </section>
+
+  <!-- Açıklama -->
+  <section id="s-intro" class="screen" hidden>
+    <div id="intro-wheel" class="emblem" aria-hidden="true"></div>
+    <h2 data-i="introTitle"></h2>
+    <p id="intro-note" class="err" role="alert" hidden></p>
+    <div class="prose" data-ip="intro"></div>
+    <button id="intro-go" type="button" class="btn primary" data-i="introGo"></button>
+  </section>
+
+  <!-- Anlama kontrolü -->
+  <section id="s-check" class="screen" hidden>
+    <h2 data-i="checkTitle"></h2>
+    <p class="lead" data-i="checkLead"></p>
+    <form id="check-form" novalidate>
+      <fieldset class="card q-card" data-q="q1"><legend></legend><div class="opts"></div></fieldset>
+      <fieldset class="card q-card" data-q="q2"><legend></legend><div class="opts"></div></fieldset>
+      <fieldset class="card q-card" data-q="q3"><legend></legend><div class="opts"></div></fieldset>
+      <p id="check-err" class="err" role="alert"></p>
+      <button id="check-go" type="submit" class="btn primary" data-i="checkGo"></button>
+    </form>
+  </section>
+
+  <!-- Hazır -->
+  <section id="s-ready" class="screen" hidden>
+    <div id="ready-wheel" class="emblem" aria-hidden="true"></div>
+    <h2 data-i="checkOk"></h2>
+    <button id="task-go" type="button" class="btn primary" data-i="taskGo"></button>
+  </section>
+
+  <!-- Görev -->
+  <section id="s-task" class="screen" hidden>
+    <div class="meta"><span id="t-round"></span><span id="t-spin"></span></div>
+    <div id="hist" class="hist" aria-label="Sonuçlar"></div>
+    <div class="wheel">
+      <div id="rotor" class="rotor"></div>
+      <svg class="pointer" viewBox="-100 -100 200 200" aria-hidden="true">
+        <circle id="ball" class="ball" cx="0" cy="-73" r="5.2"/>
+        <path d="M0 -84 L-7 -100 L7 -100 Z" fill="#d9b86c" stroke="#5a4520" stroke-width="1.2"/>
+      </svg>
+    </div>
+    <p id="t-status" class="status" aria-live="polite"></p>
+    <div id="choices" class="choices locked">
+      <button type="button" class="choice red" data-c="red" data-i="red" disabled></button>
+      <button type="button" class="choice black" data-c="black" data-i="black" disabled></button>
+    </div>
+  </section>
+
+  <!-- Bitiş -->
+  <section id="s-end" class="screen" hidden>
+    <div id="laurel" class="emblem laurel" aria-hidden="true"></div>
+    <h2 data-i="endTitle"></h2>
+    <p class="lead" data-i="endBody"></p>
+    <p id="save-status" class="status"></p>
+    <div id="debrief" class="card debrief" hidden>
+      <h3 data-i="debriefTitle"></h3>
+      <div class="prose" data-ip="debrief"></div>
+    </div>
+    <details id="demo-dump" class="card" hidden>
+      <summary data-i="demoData"></summary>
+      <button id="copy" type="button" class="btn" data-i="copy"></button>
+      <pre id="dump"></pre>
+    </details>
+  </section>
+
+</main>
+
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

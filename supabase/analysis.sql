@@ -1,0 +1,38 @@
+-- Supabase SQL Editor'da çalıştır. Asıl istatistik testleri için analysis/analysis.py.
+
+-- 1) Durum: kaç kişi başladı, kaç kişi bitirdi
+select count(*)                                    as started,
+       count(*) filter (where completed_at is not null) as completed
+from participants
+where code <> '000';   -- test kodu
+
+-- 2) Katılımcı başına P(tekrar): son rengin tekrarını tahmin etme oranı
+select t.code,
+       count(*) filter (where t.repeat is not null)             as answered,
+       round(avg(t.repeat::int)::numeric, 3)                     as p_repeat
+from trials t
+join participants p using (code)
+where p.completed_at is not null and p.code <> '000'
+group by t.code
+order by t.code;
+
+-- 3) Örneklem geneli: katılımcı ortalamalarının ortalaması
+with per as (
+  select t.code, avg(t.repeat::int) as p_repeat
+  from trials t join participants p using (code)
+  where p.completed_at is not null and p.code <> '000' and t.repeat is not null
+  group by t.code
+)
+select count(*) as n, round(avg(p_repeat)::numeric, 3) as mean_p_repeat,
+       round(stddev(p_repeat)::numeric, 3) as sd,
+       round((percentile_cont(.5) within group (order by p_repeat))::numeric, 3) as median
+from per;
+
+-- 4) Son serinin uzunluğuna göre P(tekrar) (orijinaldeki Şekil 5b)
+select t.streak_len,
+       count(*)                                  as n_trials,
+       round(avg(t.repeat::int)::numeric, 3)     as p_repeat
+from trials t join participants p using (code)
+where p.completed_at is not null and p.code <> '000' and t.repeat is not null
+group by t.streak_len
+order by t.streak_len;
