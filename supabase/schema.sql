@@ -8,7 +8,7 @@
 -- =====================================================================
 
 create table if not exists public.participants (
-  code              text primary key check (code ~ '^[0-9]{3}$'),
+  code              text primary key check (code ~ '^(000|[13][0-9]{2})$'),  -- 1XX: istatistik almamış, 3XX: almış, 000: test
   lang              text check (lang in ('tr', 'en')),
   sequences         text not null check (sequences ~ '^[RB]{8}(,[RB]{8}){17}$'),  -- 18 dizi, virgülle
   next_outcomes     text check (next_outcomes ~ '^[RB]{18}$'),                    -- 9. dönüşler (gösterilmedi)
@@ -17,7 +17,9 @@ create table if not exists public.participants (
   client_started_at timestamptz,
   created_at        timestamptz not null default now(),
   completed_at      timestamptz,
-  check_attempts    int
+  check_attempts    int,
+  stats_group       text generated always as
+                      (case left(code, 1) when '1' then 'no_stats' when '3' then 'stats' else 'test' end) stored
 );
 
 create table if not exists public.trials (

@@ -14,9 +14,9 @@ window.EXP_CONFIG = {
   },
 
   /* --- Katılımcı kodu ----------------------------------------------
-     Araştırmacının dağıttığı 3 haneli kod. Veritabanında anahtar olarak
-     kullanılır; her kod yalnızca bir kez girilebilir.                  */
-  codePattern: "^[0-9]{3}$",
+     1XX = istatistik dersi ALMAMIŞ, 3XX = ALMIŞ. 000 = test kodu (analize
+     girmez). Kod veritabanında anahtardır; her kod bir kez girilebilir. */
+  codePattern: "^(000|[13][0-9]{2})$",
 
   /* --- Görev (Deney 1b) ---------------------------------------------
      Her turda çark drawsPerTrial kez döner, katılımcı bir sonraki

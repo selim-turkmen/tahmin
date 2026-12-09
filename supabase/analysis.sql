@@ -1,10 +1,12 @@
 -- Supabase SQL Editor'da çalıştır. Asıl istatistik testleri için analysis/analysis.py.
 
 -- 1) Durum: kaç kişi başladı, kaç kişi bitirdi
-select count(*)                                    as started,
-       count(*) filter (where completed_at is not null) as completed
+select stats_group,
+       count(*)                                          as started,
+       count(*) filter (where completed_at is not null)  as completed
 from participants
-where code <> '000';   -- test kodu
+where code <> '000'   -- test kodu
+group by rollup (stats_group);
 
 -- 2) Katılımcı başına P(tekrar): son rengin tekrarını tahmin etme oranı
 select t.code,
@@ -18,15 +20,16 @@ order by t.code;
 
 -- 3) Örneklem geneli: katılımcı ortalamalarının ortalaması
 with per as (
-  select t.code, avg(t.repeat::int) as p_repeat
+  select t.code, p.stats_group, avg(t.repeat::int) as p_repeat
   from trials t join participants p using (code)
   where p.completed_at is not null and p.code <> '000' and t.repeat is not null
-  group by t.code
+  group by t.code, p.stats_group
 )
-select count(*) as n, round(avg(p_repeat)::numeric, 3) as mean_p_repeat,
+select coalesce(stats_group, 'hepsi') as grup, count(*) as n, round(avg(p_repeat)::numeric, 3) as mean_p_repeat,
        round(stddev(p_repeat)::numeric, 3) as sd,
        round((percentile_cont(.5) within group (order by p_repeat))::numeric, 3) as median
-from per;
+from per
+group by rollup (stats_group);
 
 -- 4) Son serinin uzunluğuna göre P(tekrar) (orijinaldeki Şekil 5b)
 select t.streak_len,

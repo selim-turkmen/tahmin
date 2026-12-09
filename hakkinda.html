@@ -57,7 +57,7 @@ th { color: var(--ivory); font-weight: 600; }
 
   <h2>Metodoloji</h2>
   <ul>
-    <li><strong>Hedef örneklem:</strong> 150 öğrenci.</li>
+    <li><strong>Hedef örneklem:</strong> 150 öğrenci, iki grupta: istatistik dersi <strong>almamış</strong> (kod 1XX) ve <strong>almış</strong> (kod 3XX). Grup, katılımcı kodunun ilk hanesinden belirlenir.</li>
     <li>Katılımcılar, %50 kırmızı ve %50 siyah sonuç veren bir rulet çarkının (18 kırmızı, 18 siyah bölme; yeşil yok) <strong>8 bağımsız dönüşünü</strong> art arda izler.</li>
     <li>Ardından <strong>9. dönüşün rengini</strong> tahmin eder. Doğru/yanlış geri bildirimi verilmez.</li>
     <li>Her katılımcı <strong>18 farklı rastgele dizi</strong> için tahminde bulunur. Diziler her katılımcı ve her tur için ayrı ayrı, her dönüş bağımsız ve P(kırmızı) = 0,5 olacak şekilde üretilir.</li>
@@ -76,6 +76,7 @@ th { color: var(--ivory); font-weight: 600; }
 
   <h2>Analiz</h2>
   <p>Katılımcı başına P(tekrar) değerleri 0,50’ye karşı <strong>tek örneklem t-testi</strong> ve <strong>Wilcoxon işaretli sıra testi</strong> ile sınanır (iki yönlü, α = 0,05). Orijinal çalışmada veriler normal dağılmadığı için (Lilliefors testi) ana test Wilcoxon’dur; bu çalışmada da normallik önce kontrol edilir ve her iki sonuç raporlanır. Ek olarak, P(tekrar)’ın son serinin uzunluğuna (1–8) göre nasıl değiştiği incelenir.</p>
+  <p><strong>Keşifsel analiz:</strong> Aynı testler iki grupta ayrı ayrı tekrarlanır. Gruplar Mann-Whitney U ve Welch t-testiyle karşılaştırılarak istatistik eğitiminin yanılgıyı azaltıp azaltmadığına bakılır. Grup başına yaklaşık 75 kişiyle bu karşılaştırma yalnızca orta büyüklükte farkları yakalayabilir; bu yüzden ana hipotezden ayrı, keşifsel olarak raporlanır.</p>
 
   <h2>Orijinal araştırmanın sonucu</h2>
   <p>Deney 1b’de (N = 150) katılımcılar seriyi tekrar etmek yerine anlamlı şekilde tersini tahmin etmiştir; bu, Gambler’s Fallacy ile uyumludur (Wilcoxon Z = −5,56, p &lt; 0,001, r = 0,45). Aynı makalede, olasılık yüzdesi istenen Deney 1a’da yanılgı gözlenmemiştir; etki, renk seçtiren nokta tahminlerinde ortaya çıkmaktadır.</p>
@@ -90,6 +91,7 @@ th { color: var(--ivory); font-weight: 600; }
       <tr><td data-l="Konu"><strong>Görsel</strong></td><td data-l="Orijinal">Tombala kafesi, 50 kırmızı + 50 mavi top</td><td data-l="Bu çalışma">Rulet çarkı, 18 kırmızı + 18 siyah bölme</td></tr>
       <tr><td data-l="Konu"><strong>Katılımcılar</strong></td><td data-l="Orijinal">150 Amazon MTurk çalışanı, ücretli</td><td data-l="Bu çalışma">Sabancı Üniversitesi öğrencileri, gönüllü</td></tr>
       <tr><td data-l="Konu"><strong>Ortam</strong></td><td data-l="Orijinal">Çevrim içi, bireysel</td><td data-l="Bu çalışma">Sınıfta, kendi telefonlarında</td></tr>
+      <tr><td data-l="Konu"><strong>Ek değişken</strong></td><td data-l="Orijinal">Yok</td><td data-l="Bu çalışma">İstatistik eğitimi (almamış 1XX / almış 3XX)</td></tr>
       <tr><td data-l="Konu"><strong>Aynı kalanlar</strong></td><td data-l="Her ikisinde" colspan="2">8 bağımsız sonuç, 9.’nun tahmini, 18 tur, P = 0,5, anlama kontrolü, geri bildirim yok, katılımcı çıkarılmaz, P(tekrar) ölçüsü</td></tr>
     </tbody>
   </table>
