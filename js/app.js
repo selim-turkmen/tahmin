@@ -480,8 +480,9 @@
   });
 
   /* ---------- Başlangıç ---------- */
-  if (location.hash === "#reset") {             // test için: yarım oturumu siler
+  if (location.hash === "#reset") {             // test için: yarım oturumu (ve demo verisini) siler
     lsDel(LS_SESSION);
+    if (!Store.live) Store.demoReset();
     try { history.replaceState(null, "", location.pathname); } catch (e) {}
   }
 

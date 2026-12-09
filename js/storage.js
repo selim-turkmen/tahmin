@@ -39,6 +39,9 @@ window.Store = (function () {
   /* Katılımcıyı kaydeder; kodun daha önce kullanılıp kullanılmadığını da kontrol eder. */
   function register(row) {
     if (!live) {
+      // Demo modunda da her kod bir kez: bu cihazda daha önce girildiyse reddet.
+      var used = demo.some(function (d) { return d.table === "participants" && d.row.code === row.code; });
+      if (used) return Promise.resolve({ ok: false, reason: "taken" });
       demo.push({ table: "participants", row: row });
       lsSet(LS_DEMO, demo);
       return Promise.resolve({ ok: true });
@@ -105,6 +108,7 @@ window.Store = (function () {
     pending: function () { return queue.length; },
     lastError: function () { return lastError; },
     onChange: function (fn) { listeners.push(fn); },
-    demoDump: function () { return demo.slice(); }
+    demoDump: function () { return demo.slice(); },
+    demoReset: function () { demo = []; lsSet(LS_DEMO, demo); }
   };
 })();
