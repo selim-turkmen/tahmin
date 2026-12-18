@@ -280,13 +280,22 @@
       slider.style.setProperty("--v", v + "%");
       slider.setAttribute("aria-valuetext", t("red") + " " + pct(100 - v) + ", " + t("black") + " " + pct(v));
     }
-    function onSlide() {
-      if (!cur || cur.done) return;
+    // Çubuğa dokunmak (ya da tıklamak, klavyeyle odaklanıp tuşa basmak) yanıtı etkinleştirir;
+    // hareket ettirmek zorunlu değil. Böylece %50'de bırakmak isteyen çubuğu oynatmak zorunda kalmaz.
+    function onTouch() {
+      if (!cur || cur.done || slider.disabled) return;
       cur.moved = true;
       judgeGo.disabled = false;
       judgeHint.textContent = t("judgeHint");
+    }
+    function onSlide() {
+      if (!cur || cur.done) return;
+      onTouch();
       renderSlider();
     }
+    ["pointerdown", "mousedown", "touchstart", "keydown"].forEach(function (ev) {
+      slider.addEventListener(ev, onTouch, ev === "touchstart" ? { passive: true } : false);
+    });
     slider.addEventListener("input", onSlide);
     slider.addEventListener("change", onSlide);
     slider.setAttribute("aria-label", t("judgeQ"));
