@@ -26,10 +26,24 @@ window.EXP_CONFIG = {
     trials: 18,
     drawsPerTrial: 8,
     pRed: 0.5,
-    spinMs: 800,          // bir dönüşün süresi
-    gapMs: 250,           // sonuç göründükten sonra bir sonraki dönüşe kadar
+    spinMs: 450,          // bir dönüşün süresi (21 Ara 2026'ya kadar 800)
+    gapMs: 150,           // sonuç göründükten sonra bir sonraki dönüşe kadar (önce 250)
+    extraTurns: 1,        // her dönüşte fazladan tam tur sayısı (önce 2)
     afterAnswerMs: 700,   // tahminden sonra yeni tura geçmeden önce
     showOutcome: false    // 9. sonuç gösterilsin mi? Orijinalde geri bildirim yok.
+  },
+
+  /* --- Olasılık çubuğu ----------------------------------------------
+     snapToCenter: parmakla kaydırırken %50'ye bu kadar (birim) yaklaşan
+     değer %50'ye yapışır. Böylece dokunurken titreyen parmak çubuğu
+     %50'den ayırmaz, uzaklaşıp geri gelen de kolayca %50'yi bulur.
+     0 = kapalı. Klavyeyle oynatmaya uygulanmaz.
+     tapTolerancePx: topuza basıp parmağını bu kadar pikselden az oynatan
+     kişi yalnızca "dokunmuş" sayılır, değer yerinde kalır (onay yine
+     açılır). Çubuğun başka bir yerine bilerek dokunmak değeri oraya taşır. */
+  slider: {
+    snapToCenter: 3,
+    tapTolerancePx: 12
   },
 
   /* --- Karar süresi --------------------------------------------------

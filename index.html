@@ -101,7 +101,10 @@
         <div class="end red"><span data-i="red"></span><b id="p-red">%50</b></div>
         <div class="end black"><span data-i="black"></span><b id="p-black">%50</b></div>
       </div>
-      <input id="slider" class="slider" type="range" min="0" max="100" step="1" value="50">
+      <div class="slider-wrap">
+        <i class="mid" aria-hidden="true"></i>
+        <input id="slider" class="slider" type="range" min="0" max="100" step="1" value="50">
+      </div>
       <p id="judge-hint" class="hint center" data-i="judgeHint"></p>
       <button id="judge-go" type="button" class="btn primary" data-i="judgeGo" disabled></button>
     </div>

@@ -288,14 +288,51 @@
       judgeGo.disabled = false;
       judgeHint.textContent = t("judgeHint");
     }
+    // %50'ye yapışma: parmakla kaydırırken %50'ye SNAP birimden yakın değer %50 olur.
+    // Klavyede uygulanmaz (yoksa ok tuşuyla %50'den çıkılamazdı).
+    // Dokunma payı: topuza basıp parmağını TAP_PX pikselden az oynatan kişi "dokunmuş" sayılır,
+    // değer yerinde kalır. Çubuğun başka bir yerine bilerek dokunmak değeri yine oraya taşır.
+    var SC = C.slider || {}, SNAP = SC.snapToCenter || 0, TAP_PX = SC.tapTolerancePx || 0;
+    var pointerOn = false, wasCenter = true, onThumb = false, startX = 0, lastX = 0, startVal = 50;
+    function xOf(e) { var p = e.touches && e.touches[0] ? e.touches[0] : e; return p.clientX || 0; }
+    function thumbX() {
+      var r = slider.getBoundingClientRect(), th = 44;
+      return r.left + th / 2 + (parseInt(slider.value, 10) / 100) * (r.width - th);
+    }
+    function snap() {
+      var v = parseInt(slider.value, 10);
+      if (pointerOn && onThumb && TAP_PX > 0 && Math.abs(lastX - startX) < TAP_PX) { slider.value = startVal; v = startVal; }
+      else if (pointerOn && SNAP > 0 && v !== 50 && Math.abs(v - 50) <= SNAP) { slider.value = 50; v = 50; }
+      if (v === 50 && !wasCenter && pointerOn && navigator.vibrate) { try { navigator.vibrate(8); } catch (e) {} }
+      wasCenter = v === 50;
+    }
     function onSlide() {
       if (!cur || cur.done) return;
       onTouch();
+      snap();
       renderSlider();
     }
-    ["pointerdown", "mousedown", "touchstart", "keydown"].forEach(function (ev) {
-      slider.addEventListener(ev, onTouch, ev === "touchstart" ? { passive: true } : false);
+    function pointerStart(e) {
+      if (!pointerOn) {                     // pointerdown ile touchstart/mousedown aynı dokunuşta ikisi birden gelir
+        pointerOn = true;
+        startX = lastX = xOf(e);
+        startVal = parseInt(slider.value, 10);
+        onThumb = Math.abs(startX - thumbX()) <= 30;
+      }
+      onTouch();
+    }
+    function pointerMove(e) { if (pointerOn) lastX = xOf(e); }
+    function pointerEnd() { if (pointerOn && cur && !cur.done) { snap(); renderSlider(); } pointerOn = false; }
+    ["pointerdown", "mousedown", "touchstart"].forEach(function (ev) {
+      slider.addEventListener(ev, pointerStart, ev === "touchstart" ? { passive: true } : false);
     });
+    ["pointermove", "mousemove", "touchmove"].forEach(function (ev) {
+      slider.addEventListener(ev, pointerMove, ev === "touchmove" ? { passive: true } : false);
+    });
+    ["pointerup", "pointercancel", "mouseup", "touchend", "touchcancel"].forEach(function (ev) {
+      slider.addEventListener(ev, pointerEnd, ev.indexOf("touch") === 0 ? { passive: true } : false);
+    });
+    slider.addEventListener("keydown", function () { pointerOn = false; onTouch(); });
     slider.addEventListener("input", onSlide);
     slider.addEventListener("change", onSlide);
     slider.setAttribute("aria-label", t("judgeQ"));
@@ -318,7 +355,8 @@
         var a = k * 10 + 3 + rand01() * 4;                   // cebin ortasına yakın
         var target = (360 - a) % 360, curA = ((rot % 360) + 360) % 360;
         var ms = reduce ? 250 : T.spinMs;
-        rot += (reduce ? 0 : 720) + ((target - curA + 360) % 360);
+        var turns = T.extraTurns == null ? 2 : T.extraTurns;
+        rot += (reduce ? 0 : 360 * turns) + ((target - curA + 360) % 360);
         ball.classList.remove("show");
         rotor.style.transition = "transform " + ms + "ms cubic-bezier(.15,.55,.2,1)";
         rotor.style.transform = "rotate(" + rot.toFixed(2) + "deg)";
@@ -363,7 +401,7 @@
     /* 1. adım: olasılık çubuğu (0 = kesin kırmızı, 100 = kesin siyah) */
     function startJudge() {
       cur = { moved: false, pBlack: null, ms: null, timedOut: false, done: false };
-      slider.value = 50; slider.disabled = false;
+      slider.value = 50; slider.disabled = false; wasCenter = true; pointerOn = false;
       judgeGo.disabled = true; judgeGo.hidden = false;
       judgeHint.textContent = t("judgeMove");
       renderSlider();

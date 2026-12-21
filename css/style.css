@@ -194,6 +194,12 @@ body.alarm .choice { border-color: #fff; }
 .end b { font: 700 clamp(38px, 11vw, 52px)/1 var(--serif); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .end.red b { color: #ff7c8c; }
 .end.black b { color: var(--ivory); }
+.slider-wrap { position: relative; }
+.slider-wrap .mid {
+  position: absolute; left: 50%; top: 4px; width: 2px; height: 44px; margin-left: -1px;
+  background: rgba(243, 236, 219, .55); border-radius: 2px; pointer-events: none;
+}
+.slider-wrap .slider { position: relative; }
 .slider {
   --v: 50%;
   -webkit-appearance: none; appearance: none;
